@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Napoli Segnala</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap">
+<style>
+:root{--bg:#fbf7ef;--fg:#0f2a3d;--mut:#5d6f7d;--card:#fff;--bd:#e6dfd0;--ac:#d9500a;--acfg:#fff;--bl:#0b6fb8;--ok:#1b7f4b;--wa:#9a5600;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b27;--fg:#eaf0f5;--mut:#9db0bf;--card:#152635;--bd:#2a3e50;--ac:#ff8a4c;--acfg:#1a0b02;--bl:#5ab0f2;--ok:#5fd08c;--wa:#f5b45c;--bad:#ff8f86;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b27;--fg:#eaf0f5;--mut:#9db0bf;--card:#152635;--bd:#2a3e50;--ac:#ff8a4c;--acfg:#1a0b02;--bl:#5ab0f2;--ok:#5fd08c;--wa:#f5b45c;--bad:#ff8f86;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:14px 16px}
+.logo{font:700 1.25rem "Bricolage Grotesque",Georgia,serif;color:var(--fg);text-decoration:none}
+.logo b{color:var(--ac)}
+main{max-width:760px;margin:0 auto;padding:0 16px 56px}
+h1{font:700 clamp(2rem,7vw,3rem)/1.05 "Bricolage Grotesque",Georgia,serif;margin:18px 0 10px}
+h2{font:700 1.4rem "Bricolage Grotesque",Georgia,serif;margin:0 0 6px}
+.cta,button{font:inherit;font-weight:700;border-radius:999px;padding:11px 20px;border:2px solid var(--ac);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.cta{background:var(--ac);color:var(--acfg)}
+.big{padding:14px 26px;font-size:1.05rem}
+.ghost{background:transparent;color:var(--ac)}
+.lead{color:var(--mut);max-width:34em;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 18px}
+.stats div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.stats b{display:block;font:700 1.9rem "Bricolage Grotesque",Georgia,serif;color:var(--ac)}
+.stats span{font-size:.85rem;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.chips button{padding:6px 14px;font-size:.9rem;background:var(--card);color:var(--fg);border:1px solid var(--bd);white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cd{display:grid;grid-template-columns:84px 1fr;gap:12px;background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--bl);border-radius:14px;padding:12px;margin-top:12px}
+.cd.strada{border-left-color:var(--wa)}.cd.lavori{border-left-color:var(--ok)}
+.th{width:84px;height:84px;border-radius:10px;background:var(--bd);overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.cd h3{margin:4px 0 2px;font-size:1.05rem}
+.m{margin:0;color:var(--mut);font-size:.9rem}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700;border:1.5px solid currentColor}
+.inviata{color:var(--bl)}.risposta{color:var(--wa)}.risolta{color:var(--ok)}.late{color:var(--bad)}
+.tag{margin-left:8px;font-size:.8rem;color:var(--mut)}
+.non_competente,.nessuna_azione,.duplicata{color:var(--mut)}
+.chk{padding-left:20px;color:var(--wa);font-size:.9rem;margin:8px 0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-top:14px}
+summary{font-weight:700;cursor:pointer}
+details li{margin:6px 0}
+.act{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.act select{width:auto}.act button{padding:5px 12px;font-size:.85rem;border-width:1px}
+.empty{text-align:center;padding:30px 10px;color:var(--mut);background:var(--card);border:1px dashed var(--bd);border-radius:14px;margin-top:12px}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input[type=text],input[type=date],input[type=time],select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}
+input:focus,select:focus,textarea:focus,button:focus-visible,.cta:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+textarea{min-height:80px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:.88rem;color:var(--mut);margin:6px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;font:inherit;font-size:.9rem}
+.note{border-left:4px solid var(--ac);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;font-size:.9rem;color:var(--mut)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button,.cta,select,input[type=text],input[type=date],input[type=time]{min-height:46px}
+.cta input{position:absolute;opacity:0;width:1px;height:1px}
+.cta:focus-within{outline:3px solid var(--bl);outline-offset:2px}
+label.cta{margin:0;cursor:pointer}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--bd)}
+@media(max-width:520px){.btns .cta,.btns button{flex:1 1 100%}.big{width:100%}.cd{grid-template-columns:72px 1fr}.th{width:72px;height:72px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Napoli <b>Segnala</b></a><a class="cta" href="#nuova">Segnala</a></header>
+<main>
+<section id="v-home">
+<h1>Se lo segnali, si risolve.</h1>
+<p class="lead">Segnala buche, sosta irregolare e cantieri a Napoli. Qui tieni il conto di cosa hai inviato, a chi, e da quanti giorni aspetti una risposta.</p>
+<a class="cta big" href="#nuova">Nuova segnalazione</a>
+<div class="stats" id="stats"></div>
+<div class="chips" id="fc"></div>
+<div class="chips" id="fs"></div>
+<div id="feed"></div>
+<details><summary>Come segnalare in modo corretto</summary>
+<ul>
+<li>Scrivi solo fatti verificabili: cosa si vede, dove e quando.</li>
+<li>Niente insulti, ironia o giudizi sulle persone: toni misurati ti proteggono da querele per diffamazione.</li>
+<li>Non pubblicare targhe, volti o nomi sui social. La targa va solo nella segnalazione ufficiale.</li>
+<li>Usa foto originali, scattate da luoghi pubblici, e conserva i file originali.</li>
+<li>Il cittadino non può multare: le segnalazioni vengono verificate dagli agenti, che decidono se e come procedere.</li>
+<li>Questo non è un servizio di emergenza: per un pericolo immediato chiama il 112.</li>
+</ul></details>
+<p class="hint">Le segnalazioni sono salvate solo su questo dispositivo: nessuno le vede e non vengono caricate online.</p>
+</section>
+
+<section id="v-nuova" hidden>
+<h2>Nuova segnalazione</h2>
+<p class="note">La foto resta sul tuo telefono. Il sito legge data e posizione dalla foto, prepara il testo e apre la tua app di posta: allegherai tu la foto.</p>
+<p style="font-weight:700;margin:14px 0 4px">Foto</p>
+<div class="btns" style="margin-top:0">
+<label class="cta big">Scatta una foto<input id="ph" type="file" accept="image/*" capture="environment"></label>
+<label class="cta ghost big">Scegli dalla galleria<input id="ph2" type="file" accept="image/*"></label>
+</div>
+<p class="hint" id="pi"></p>
+<button id="geo" class="ghost" type="button">Usa la mia posizione</button>
+<p class="hint">Per avere data e posizione nella foto, scatta con la fotocamera del telefono con la posizione attiva e poi scegli la foto dalla galleria. Alcuni telefoni tolgono la posizione quando la foto passa dal browser.</p>
+<label for="cat">Cosa segnali</label>
+<select id="cat"></select>
+<label for="typ">Tipo di problema</label>
+<select id="typ"></select>
+<div id="g-s">
+<label for="cond">Conducente al momento dello scatto</label>
+<select id="cond">
+<option>nessuno nel veicolo</option>
+<option>conducente a bordo, motore acceso, veicolo fermo</option>
+<option>conducente a bordo, motore spento</option>
+<option>conducente nei pressi del veicolo</option>
+<option>non verificabile</option>
+</select>
+<p class="hint">Senza conducente si parla di sosta. Con il conducente a bordo e pronto a ripartire si parla di fermata, ammessa solo se breve e senza intralcio. Entrambe possono essere sanzionate con norme diverse: decidono gli agenti.</p>
+<label for="targa">Targa (solo nella segnalazione, mai sui social)</label>
+<input id="targa" type="text" autocapitalize="characters" placeholder="AB123CD">
+</div>
+<label for="via">Via e civico</label>
+<input id="via" type="text" placeholder="Via Toledo 100">
+<label for="mun">Municipalità</label>
+<select id="mun"></select>
+<div class="row">
+<div><label for="data">Data</label><input id="data" type="date"></div>
+<div><label for="ora">Ora</label><input id="ora" type="time"></div>
+</div>
+<label for="note">Dettagli (solo fatti)</label>
+<textarea id="note" placeholder="Es. buca profonda circa 10 cm, pericolosa per gli scooter"></textarea>
+<div class="row">
+<div><label for="nome">Nome</label><input id="nome" type="text" autocomplete="given-name"></div>
+<div><label for="cogn">Cognome</label><input id="cogn" type="text" autocomplete="family-name"></div>
+</div>
+<label for="rec">Telefono o email</label>
+<input id="rec" type="text" autocomplete="email">
+<label for="to">Destinatario (PEC o email)</label>
+<input id="to" type="text">
+<p class="hint">Gli indirizzi sono precompilati ma non verificati: controllali sul sito del Comune di Napoli. Una PEC di solito accetta solo messaggi inviati da un’altra PEC.</p>
+<h2 style="margin-top:22px">Anteprima</h2>
+<pre id="out"></pre>
+<ul id="chk" class="chk" aria-live="polite"></ul>
+<p class="hint" id="msg" role="status"></p>
+<div class="btns bar">
+<a id="send" class="cta big" href="#">Salva e apri la posta</a>
+<button id="share" class="ghost big" type="button">Condividi con la foto</button>
+<button id="copy" class="ghost" type="button">Copia il testo</button>
+<a class="cta ghost" href="#">Annulla</a>
+</div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script>
+<script>
+var $ = function (i) { return document.getElementById(i); };
+var KEY = "napoli-segnala-v1", R = [], P = { th: null, lat: null, lon: null }, fc = "", fs = "";
+var CATS = {
+  sosta: { l: "Sosta irregolare", t: ["Sosta in seconda fila", "Fermata in seconda fila con intralcio", "Veicolo che blocca l’uscita di altri veicoli", "Sosta in curva, su un dosso o con visibilità ridotta", "Sosta sul marciapiede", "Sosta su attraversamento pedonale o a meno di 5 m da un incrocio", "Sosta davanti a uno scivolo", "Sosta o fermata in area pedonale", "Sosta o fermata presso una fermata ANM/EAV", "Sosta o fermata in corsia preferenziale o riservata", "Sosta su pista ciclabile", "Sosta su stallo taxi o altro spazio riservato", "Sosta su stallo per disabili senza contrassegno visibile", "Sosta su passo carrabile", "Sosta su stallo a pagamento senza titolo visibile", "Sosta su stallo di ricarica EV senza ricarica in corso", "Sosta su aiuola, spartitraffico o area verde", "Sosta davanti ai cassonetti", "Altra irregolarità"] },
+  strada: { l: "Manto stradale", t: ["Buca", "Asfalto dissestato", "Tombino mancante", "Marciapiede rotto", "Segnaletica cancellata", "Allagamento", "Altro"] },
+  lavori: { l: "Lavori e cantieri", t: ["Scavo non ripristinato", "Ripristino fatto male", "Cantiere senza protezioni", "Lavori fermi", "Altro"] }
+};
+var MUN = ["Chiaia, Posillipo, San Ferdinando", "Avvocata, Montecalvario, Mercato-Pendino, San Giuseppe, Porto", "Stella, San Carlo all’Arena", "San Lorenzo, Vicaria, Poggioreale, Zona Industriale", "Vomero, Arenella", "Ponticelli, Barra, San Giovanni a Teduccio", "Miano, Secondigliano, San Pietro a Patierno", "Piscinola, Marianella, Scampia, Chiaiano", "Soccavo, Pianura", "Bagnoli, Fuorigrotta"];
+var PL = "polizialocale.comandosupporto@pec.comune.napoli.it", PROT = "protocollo@pec.comune.napoli.it";
+var ST = { inviata: "Inviata", risposta: "Risposta ricevuta", risolta: "Risolta", non_competente: "Non di loro competenza", nessuna_azione: "Nessun intervento previsto", duplicata: "Già segnalata" };
+var REF = { "Fermata in seconda fila con intralcio": "art. 157 CdS", "Veicolo che blocca l’uscita di altri veicoli": "art. 157 e 158 CdS", "Sosta su stallo per disabili senza contrassegno visibile": "art. 158 e 188 CdS", "Sosta su stallo a pagamento senza titolo visibile": "art. 7 CdS e disciplina comunale" };
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function load() { try { R = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { R = []; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) { } }
+var days = function (a, b) { return Math.floor(((b || Date.now()) - a) / 864e5); };
+
+function chips(id, items, cur, fn) {
+  var box = $(id); box.innerHTML = "";
+  items.forEach(function (it) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = it[1];
+    b.setAttribute("aria-pressed", String(cur === it[0]));
+    b.onclick = function () { fn(it[0]); }; box.appendChild(b);
+  });
+}
+
+function card(r) {
+  var d = days(r.sent, r.end), late = r.st === "inviata" && d > 30;
+  var opts = Object.keys(ST).map(function (k) { return '<option value="' + k + '"' + (k === r.st ? " selected" : "") + ">" + ST[k] + "</option>"; }).join("");
+  return '<article class="cd ' + r.cat + '"><div class="th">' + (r.th ? '<img alt="" src="' + r.th + '">' : "") + '</div><div>' +
+    '<span class="pill ' + (late ? "late" : r.st) + '">' + (late ? "Senza risposta" : ST[r.st]) + "</span>" + (r.demo ? '<span class="tag">Esempio</span>' : "") +
+    "<h3>" + esc(r.type) + '</h3><p class="m">' + esc(r.via) + " · Municipalità " + r.mun + "</p>" +
+    '<p class="m">' + CATS[r.cat].l + " · " + (r.st === "risolta" ? "risolta dopo " + d + " giorni" : "in attesa da " + d + " giorni") + "</p>" +
+    '<div class="act">' + (r.st === "inviata" && d >= 15 ? solle(r) : "") + '<select data-i="' + r.id + '" aria-label="Stato della segnalazione">' + opts + '</select><button type="button" data-del="' + r.id + '">Elimina</button></div></div></article>';
+}
+
+function render() {
+  var late = 0, done = 0;
+  R.forEach(function (r) { if (r.st === "risolta") done++; else if (r.st === "inviata" && days(r.sent) > 30) late++; });
+  $("stats").innerHTML = [[R.length, "segnalazioni"], [done, "risolte"], [late, "senza risposta da oltre 30 giorni"]].map(function (s) { return "<div><b>" + s[0] + "</b><span>" + s[1] + "</span></div>"; }).join("");
+  chips("fc", [["", "Tutte"]].concat(Object.keys(CATS).map(function (k) { return [k, CATS[k].l]; })), fc, function (v) { fc = v; render(); });
+  chips("fs", [["", "Tutti gli stati"]].concat(Object.keys(ST).map(function (k) { return [k, ST[k]]; })), fs, function (v) { fs = v; render(); });
+  var L = R.filter(function (r) { return (!fc || r.cat === fc) && (!fs || r.st === fs); }).sort(function (a, b) { return b.sent - a.sent; });
+  $("feed").innerHTML = L.length ? L.map(card).join("") : '<div class="empty">' + (R.length ? "Nessuna segnalazione con questi filtri." : "Non hai ancora segnalazioni.<br><br><button type='button' class='ghost' id='demo'>Vedi un esempio</button>") + "</div>";
+  if ($("demo")) $("demo").onclick = demo;
+}
+
+function demo() {
+  var n = Date.now(), D = 864e5;
+  [{ cat: "strada", type: "Buca", via: "Via Esempio 12", mun: 5, sent: n - 41 * D, st: "inviata" },
+   { cat: "sosta", type: "Fermata del bus", via: "Via Esempio 40", mun: 1, sent: n - 12 * D, st: "risposta" },
+   { cat: "lavori", type: "Scavo non ripristinato", via: "Piazza Esempio 3", mun: 10, sent: n - 30 * D, end: n - 9 * D, st: "risolta" }
+  ].forEach(function (x, i) { x.id = n + i; x.demo = true; R.push(x); });
+  save(); render();
+}
+
+$("feed").addEventListener("change", function (e) {
+  var i = e.target.getAttribute("data-i"); if (!i) return;
+  R.forEach(function (r) { if (String(r.id) === i) { r.st = e.target.value; r.end = r.st === "risolta" ? Date.now() : null; } });
+  save(); render();
+});
+$("feed").addEventListener("click", function (e) {
+  var i = e.target.getAttribute("data-del"); if (!i) return;
+  R = R.filter(function (r) { return String(r.id) !== i; }); save(); render();
+});
+
+function opt(sel, v, t) { var o = document.createElement("option"); o.value = v; o.textContent = t; $(sel).appendChild(o); }
+Object.keys(CATS).forEach(function (k) { opt("cat", k, CATS[k].l); });
+MUN.forEach(function (m, i) { opt("mun", i + 1, "Municipalità " + (i + 1) + " – " + m); });
+
+function dest() {
+  $("g-s").hidden = $("cat").value !== "sosta"; var t = $("typ"); t.innerHTML = "";
+  CATS[$("cat").value].t.forEach(function (x) { opt("typ", x, x); });
+  $("to").value = $("cat").value === "sosta" ? PL : "municipalita" + $("mun").value + "@pec.comune.napoli.it";
+  build();
+}
+
+var two = function (n) { return String(n).padStart(2, "0"); };
+$("ph").addEventListener("change", async function (e) {
+  var f = e.target.files[0]; if (!f) return;
+  var m = {}; try { m = (await exifr.parse(f)) || {}; } catch (x) { }
+  P = { th: null, lat: typeof m.latitude === "number" ? m.latitude : null, lon: m.longitude, sw: m.Software || "", file: f };
+  var d = m.DateTimeOriginal instanceof Date ? m.DateTimeOriginal : null; P.d = d;
+  if (d) {
+    $("data").value = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+    $("ora").value = two(d.getHours()) + ":" + two(d.getMinutes());
+    $("pi").textContent = "Scattata il " + d.toLocaleString("it-IT", { dateStyle: "long", timeStyle: "short" }) + (P.lat !== null ? " · posizione GPS presente" : "");
+  } else {
+    $("pi").textContent = "Nessuna data nei metadati: potrebbe essere uno screenshot o una foto salvata da un’app.";
+  }
+  var img = new Image();
+  img.onload = function () {
+    var c = document.createElement("canvas"), s = 160 / Math.max(img.width, img.height);
+    c.width = img.width * s; c.height = img.height * s;
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    P.th = c.toDataURL("image/jpeg", 0.6); URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(f);
+  build();
+});
+
+function build() {
+  if (window.build2) return build2();
+  var v = function (i, fb) { return $(i).value.trim() || fb; }, c = $("cat").value;
+  var dd = $("data").value ? $("data").value.split("-").reverse().join("/") : "[data]";
+  var s = (c === "sosta" ? "Alla Polizia Locale di Napoli" : "Alla Municipalità " + $("mun").value + " del Comune di Napoli") +
+    ",\n\ncon la presente segnalo che in data " + dd + ", alle ore " + v("ora", "[ora]") + ", in " + v("via", "[via e civico]") +
+    ", ho rilevato la seguente criticità (" + CATS[c].l.toLowerCase() + "): " + $("typ").value.toLowerCase() + ".\n\n";
+  if ($("note").value.trim()) s += $("note").value.trim() + "\n\n";
+  s += "Allego una fotografia originale, con data e ora nei metadati.";
+  if (P.lat !== null) s += "\nPosizione dallo scatto: https://maps.google.com/?q=" + P.lat.toFixed(6) + "," + Number(P.lon).toFixed(6);
+  s += "\n\nChiedo un intervento o gli accertamenti di competenza e di essere informato sull’esito.\n\n" + v("nome", "[nome]") + " " + v("cogn", "[cognome]") + "\nRecapito: " + v("rec", "[telefono o email]");
+  $("out").textContent = s;
+  var q = "?subject=" + encodeURIComponent("Segnalazione " + CATS[c].l.toLowerCase() + " – " + v("via", "[via]") + " – " + dd) + "&body=" + encodeURIComponent(s);
+  if (c !== "sosta") q = "?cc=" + encodeURIComponent(PROT) + "&" + q.slice(1);
+  $("send").href = "mailto:" + encodeURIComponent($("to").value.trim()) + q;
+}
+
+["cat", "mun"].forEach(function (i) { $(i).addEventListener("change", dest); });
+["typ", "via", "data", "ora", "note", "nome", "cogn", "rec", "to"].forEach(function (i) { $(i).addEventListener("input", build); });
+
+$("send").addEventListener("click", function (e) {
+  if (!$("via").value.trim()) { e.preventDefault(); $("msg").textContent = "Inserisci almeno la via."; $("via").focus(); return; }
+  var m = $("mun").value;
+  R.push({ id: Date.now(), cat: $("cat").value, type: $("typ").value, via: $("via").value.trim(), mun: +m, sent: Date.now(), st: "inviata", th: P.th, to: $("to").value.trim(), txt: $("out").textContent });
+  save(); setTimeout(function () { location.hash = ""; render(); }, 400);
+});
+$("copy").addEventListener("click", function () {
+  try { navigator.clipboard.writeText($("out").textContent).then(function () { $("msg").textContent = "Testo copiato."; }, function () { $("msg").textContent = "Copia non riuscita."; }); } catch (e) { $("msg").textContent = "Copia non riuscita."; }
+});
+
+function route() {
+  var n = location.hash === "#nuova";
+  $("v-home").hidden = n; $("v-nuova").hidden = !n;
+  if (n) dest();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+var BAD = /ladro|delinquente|cafone|cafoni|stronzo|bastardo|idiota|imbecille|cretino|parassita|ignorante|maleducato|verme/i;
+var EDIT = /photoshop|lightroom|snapseed|gimp|picsart|canva|facetune/i;
+window.solle = function (r) {
+  var t = "Gentile ufficio,\n\nin data " + new Date(r.sent).toLocaleDateString("it-IT") + " ho inviato la segnalazione riportata di seguito, a cui non ho ancora ricevuto risposta.\n\nChiedo un riscontro sullo stato della pratica.\n\n---\n" + (r.txt || "");
+  return '<a class="cta ghost" style="padding:5px 12px;font-size:.85rem" href="mailto:' + encodeURIComponent(r.to || "") + "?subject=" + encodeURIComponent("Sollecito – " + r.via) + "&body=" + encodeURIComponent(t) + '">Sollecita</a>';
+};
+window.build2 = function () {
+  var v = function (i, fb) { return $(i).value.trim() || fb; }, c = $("cat").value, w = [], what = $("typ").value;
+  var dd = $("data").value ? $("data").value.split("-").reverse().join("/") : "[data]";
+  var s = (c === "sosta" ? "Alla Polizia Locale di Napoli" : "Alla Municipalità " + $("mun").value + " del Comune di Napoli") + ",\n\ncon la presente segnalo che in data " + dd + ", alle ore " + v("ora", "[ora]") + ", in " + v("via", "[via e civico]") + ", ho rilevato la seguente criticità (" + CATS[c].l.toLowerCase() + "): " + what.toLowerCase() + ".\n\n";
+  if (c === "sosta") s += "Veicolo targato " + v("targa", "[targa]") + ". Riferimento indicativo: " + (REF[what] || "art. 158 CdS") + " (la qualificazione spetta agli agenti). Situazione del conducente al momento dello scatto: " + $("cond").value + ".\n\n";
+  if ($("note").value.trim()) s += $("note").value.trim() + "\n\n";
+  s += "Allego una fotografia originale, con data e ora nei metadati.";
+  if (P.lat !== null) s += "\nPosizione dallo scatto: https://maps.google.com/?q=" + P.lat.toFixed(6) + "," + Number(P.lon).toFixed(6);
+  s += c === "sosta" ? "\n\nChiedo che vengano effettuati gli accertamenti di competenza e di essere informato sull’esito." : "\n\nChiedo un sopralluogo, gli interventi necessari e di essere informato sull’esito.";
+  s += "\n\n" + v("nome", "[nome]") + " " + v("cogn", "[cognome]") + "\nRecapito: " + v("rec", "[telefono o email]");
+  $("out").textContent = s;
+  var q = "?subject=" + encodeURIComponent("Segnalazione " + CATS[c].l.toLowerCase() + " – " + v("via", "[via]") + " – " + dd) + "&body=" + encodeURIComponent(s);
+  if (c !== "sosta") q = "?cc=" + encodeURIComponent(PROT) + "&" + q.slice(1);
+  $("send").href = "mailto:" + encodeURIComponent($("to").value.trim()) + q;
+  if (!P.d) w.push("Manca una foto con la data nei metadati: potrebbe essere uno screenshot. Usa una foto originale.");
+  else if (Date.now() - P.d.getTime() > 48 * 36e5) w.push("La foto ha più di 48 ore: segnala il prima possibile.");
+  if (P.sw && EDIT.test(P.sw)) w.push("La foto risulta modificata con " + P.sw + ".");
+  if (c === "sosta" && !$("targa").value.trim()) w.push("Manca la targa: serve agli agenti per identificare il veicolo.");
+  if (BAD.test($("note").value)) w.push("Il testo contiene parole che possono sembrare offese: descrivi solo ciò che si vede.");
+  if (!$("rec").value.trim()) w.push("Aggiungi un recapito per ricevere la risposta.");
+  $("chk").innerHTML = w.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+};
+["cond", "targa"].forEach(function (i) { $(i).addEventListener("input", build); });
+$("ph2").addEventListener("change", function (e) { $("ph").files = e.target.files; $("ph").dispatchEvent(new Event("change")); });
+$("geo").addEventListener("click", function () {
+  if (!navigator.geolocation) { $("pi").textContent = "Posizione non disponibile su questo dispositivo."; return; }
+  $("pi").textContent = "Cerco la posizione…";
+  navigator.geolocation.getCurrentPosition(function (p) {
+    P.lat = p.coords.latitude; P.lon = p.coords.longitude;
+    $("pi").textContent = "Posizione attuale aggiunta (precisione circa " + Math.round(p.coords.accuracy) + " m). Usala solo se sei sul posto.";
+    build();
+  }, function () { $("pi").textContent = "Non riesco a leggere la posizione: controlla i permessi del browser."; }, { enableHighAccuracy: true, timeout: 10000 });
+});
+$("share").addEventListener("click", async function () {
+  if (!$("via").value.trim()) { $("msg").textContent = "Inserisci almeno la via."; $("via").focus(); return; }
+  if (!navigator.share) { $("msg").textContent = "Condivisione non disponibile: usa “Salva e apri la posta”."; return; }
+  var d = { title: "Segnalazione", text: $("out").textContent };
+  try { if (P.file && navigator.canShare && navigator.canShare({ files: [P.file] })) d.files = [P.file]; } catch (e) { }
+  $("msg").textContent = "Nell’app di posta aggiungi tu il destinatario: " + $("to").value;
+  try {
+    await navigator.share(d);
+    R.push({ id: Date.now(), cat: $("cat").value, type: $("typ").value, via: $("via").value.trim(), mun: +$("mun").value, sent: Date.now(), st: "inviata", th: P.th, to: $("to").value.trim(), txt: $("out").textContent });
+    save(); location.hash = ""; render();
+  } catch (e) { if (e.name !== "AbortError") $("msg").textContent = "Condivisione non riuscita: usa “Salva e apri la posta”."; }
+});
+load(); render(); route();
+</script>
+</body>
+</html>
